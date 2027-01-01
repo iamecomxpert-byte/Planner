@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="My Planner">
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><title>My 2027 planner</title></head><body>
+
+
+
+
+
+
+<meta name="claude:search" content="A pink daily planner app for 2027 with tabs for today, calendar, goals, study timer, journal and money. Tick habits, plan top three tasks, log water, sleep and mood, and watch a progress pie chart.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* layout: side tabs + card grid; single pink theme by request */
+:root{color-scheme:light;--bg:#fdf1f5;--side:#f9d3e0;--card:#fff;--ink:#4a1f31;--soft:#94586e;--rose:#d81b60;--blush:#f8bbd0;--line:#f4d5e0;--head:'Fraunces',Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 'DM Sans',system-ui,sans-serif}
+h1,h2{font-family:var(--head);margin:0;text-wrap:balance}h1{font-size:32px}h2{font-size:18px;margin-bottom:10px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 12px}
+button:disabled{opacity:.4;cursor:default}
+button.on{background:var(--rose);border-color:var(--rose);color:#fff}
+input,textarea{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;width:100%;min-width:0}
+:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+
+<style>
+.app{display:grid;grid-template-columns:170px minmax(0,1fr);min-height:100vh}
+nav{background:var(--side);padding:20px 12px;display:flex;flex-direction:column;gap:4px}
+nav b{font:600 28px var(--head);padding:0 8px 12px}
+nav button{background:none;border:0;text-align:left}nav button:disabled{opacity:.4;cursor:default}
+button.on{background:var(--rose)}
+main{padding:22px;min-width:0}
+.sub{color:var(--soft);margin:4px 0 14px}
+.week{display:grid;grid-template-columns:auto repeat(7,minmax(0,1fr)) auto;gap:6px;margin-bottom:16px}
+.week button{padding:6px 2px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;min-width:0}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.row input[type=checkbox]{width:20px;height:20px;accent-color:var(--rose);flex:none}
+.wrap{flex-wrap:wrap}.big{font:600 30px var(--head);font-variant-numeric:tabular-nums}
+.bar{height:12px;border-radius:9px;background:var(--blush);overflow:hidden;margin:8px 0 12px}.bar i{display:block;height:100%;background:var(--rose)}
+.muted{color:var(--soft);font-size:13px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal button{min-height:58px;padding:4px;display:flex;flex-direction:column;align-items:center}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:14px;align-items:start}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+#pop{position:fixed;z-index:5;width:min(280px,calc(100vw - 16px));max-height:calc(100vh - 16px);overflow:auto;transform-origin:0 0;border:2px solid var(--rose);box-shadow:0 14px 40px #4a1f3140}
+#pop h2{padding-right:36px}#pop .x{position:absolute;top:10px;right:10px;padding:4px 9px}
+.rv{display:inline-block;border-radius:6px;padding:2px 6px;font-weight:700}.bio{background:#1b7f3a;color:#fff}.che{background:#ffd93d;color:#3a2a00}.phy{background:#c62828;color:#fff}.tim{background:#d9ccf7;color:#33215c}.cal .tags{display:flex;flex-wrap:wrap;gap:2px;justify-content:center}.cal .rv{font-size:9px;line-height:1.3;padding:0 3px;border-radius:4px}.cal small.tui{color:var(--ink)}.cal .on small.tui{color:#fff}@media(max-width:640px){.cal .rv{font-size:8px;padding:0 1px}}
+.tt{display:block;font-size:10px;line-height:1.25;color:var(--soft);margin:2px 0}
+.sch{color:#0d2a6b;font-weight:700}.hin{color:#c75000;font-weight:700}
+.cal .sch,.cal .hin{display:block;font-size:9px;line-height:1.15;overflow-wrap:anywhere}
+.cal button.sel{border:2px solid var(--rose);background:#fde4ee}
+.cal small{font-size:10px;color:var(--rose);font-weight:700}.cal .on small{color:#fff}
+textarea{min-height:200px;resize:vertical}
+@media(max-width:640px){.split .card:first-child{padding:8px}.cal button{padding:2px 0}.cal .sch,.cal .hin{font-size:8px}.app{display:block}nav{flex-direction:row;overflow-x:auto;padding:8px;position:sticky;top:0;z-index:2}nav b{display:none}nav button{white-space:nowrap}main{padding:14px}.week{gap:3px}.week button{font-size:12px}.cal{gap:3px}}
+</style>
+<style>
+main{padding-top:28px!important}
+details summary{cursor:pointer;color:var(--rose);font-weight:700}h3{font-size:14px;margin:14px 0 8px}
+.cd{display:flex;gap:10px;margin:4px 0}.cd span{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--soft);min-width:44px}.cd b{font:600 24px var(--head);color:var(--rose);font-variant-numeric:tabular-nums}
+select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;padding:4px;background:#fff}
+section{padding-bottom:36px}
+@media(min-width:641px){nav{position:sticky;top:0;height:100vh;overflow-y:auto}}
+@media(max-width:640px){section{scroll-margin-top:64px}}
+</style>
+<div class="app">
+<nav id="nav" aria-label="Sections"><b>2027</b></nav>
+<main id="main"><h1>My 2027 planner</h1></main>
+</div>
+<script>
+const TABS=['Today','Calendar','Goals','Astro points','Exam timer','Topics completed','Test results','Study','Journal','Money'];
+const HAB=[['study','Study for 4 hours'],['ex','Exercise'],['str','Stretches']];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const date=s=>new Date(s+'T12:00');
+const clamp=s=>s<'2026-12-01'?'2026-12-01':s>'2027-12-31'?'2027-12-31':s;
+const add=(s,n)=>{const d=date(s);d.setDate(d.getDate()+n);return clamp(iso(d))};
+const fmt=(s,o)=>date(s).toLocaleDateString('en-GB',o);
+const EVENTS={"2026-12-18": [["s", "End of autumn term (12:25pm)"]], "2027-01-04": [["s", "Start of spring term"]], "2027-01-15": [["h", "Makar Sankranti"]], "2027-01-21": [["s", "Year 11 parents evening, 4pm"]], "2027-02-11": [["h", "Saraswati Puja (Vasant Panchami)"]], "2027-02-22": [["s", "PPEs begin"]], "2027-03-06": [["h", "Maha Shivaratri"]], "2027-03-21": [["h", "Holika Dahan"]], "2027-03-22": [["h", "Holi"]], "2027-03-25": [["s", "End of spring term (12:25pm)"]], "2027-04-07": [["h", "Chaitra Navratri begins"]], "2027-04-12": [["s", "Start of summer term"]], "2027-04-15": [["h", "Rama Navami"]], "2027-05-03": [["s", "Bank holiday"]], "2027-07-08": [["s", "KS4 evening, 4pm"]], "2027-07-13": [["s", "ABA awards evening, 5pm"]], "2027-07-19": [["s", "Non-pupil day"]], "2027-07-20": [["s", "Non-pupil day"]], "2027-07-21": [["s", "Non-pupil day"]], "2027-08-17": [["h", "Raksha Bandhan"]], "2027-08-19": [["s", "GCSE results day"]], "2027-08-25": [["h", "Janmashtami"]], "2027-09-04": [["h", "Ganesh Chaturthi"]], "2027-09-30": [["h", "Navratri begins"]], "2027-10-05": [["h", "Durga Puja begins"]], "2027-10-06": [["h", "Durga Puja"]], "2027-10-07": [["h", "Durga Puja: Ashtami"]], "2027-10-08": [["h", "Durga Puja: Navami"]], "2027-10-09": [["h", "Dussehra (Vijayadashami)"]], "2027-10-29": [["h", "Diwali (some UK calendars say 28 Oct)"]]};
+const HOLS=[["2026-12-19", "2027-01-03", "Christmas holiday"], ["2027-02-15", "2027-02-19", "February half term"], ["2027-03-26", "2027-04-11", "Easter holiday"], ["2027-05-31", "2027-06-04", "May half term"], ["2027-07-22", "2027-08-31", "Summer holiday"], ["2027-10-25", "2027-10-29", "October half term"], ["2027-12-18", "2027-12-31", "Christmas holiday"]];
+const holiday=s=>HOLS.find(h=>s>=h[0]&&s<=h[1])?.[2];
+const ev=(t,text)=>`<span class="${t==='h'?'hin':'sch'}">${text}</span>`;
+const short=n=>n.replace(/ \(.*\)|, \dpm/g,'').replace('parents evening','parents eve');
+const eventsOn=s=>EVENTS[s]||[];
+const tuition=s=>holiday(s)||s>='2027-07-01'?undefined:({2:'English Language tuition, 5:30pm',3:'English Literature tuition, 4:15pm'})[date(s).getDay()];
+let tab='Today',sel=clamp(iso(new Date())),data={},col=null,status='Saved on this device';
+try{data=JSON.parse(localStorage.getItem('p27'))||{}}catch(e){}
+const dirty=new Set(),timers={};
+const day=(s=sel)=>data[s]||{};
+const app=()=>data.app||{};
+function put(key,patch){data[key]={...data[key],...patch};dirty.add(key);cache();push(key)}
+function cache(){try{localStorage.setItem('p27',JSON.stringify(data))}catch(e){}}
+function push(k){if(!col)return;clearTimeout(timers[k]);timers[k]=setTimeout(async()=>{const sent=JSON.stringify(data[k]);try{await col.doc(k).set(JSON.parse(sent));if(JSON.stringify(data[k])===sent)dirty.delete(k)}catch(e){status='Could not save online. Kept on this device.';render()}},600)}
+const set=(p)=>{put(sel,p);render()};
+const list=(k,n)=>{const a=(day()[k]||[]).map(x=>({...x}));while(a.length<n)a.push({t:'',d:false});return a};
+const task=(k,i,x,ph)=>`<div class="row"><input type="checkbox" id="${k}c${i}" data-k="${k}" data-i="${i}" ${x.d?'checked':''} aria-label="Done"><input id="${k}t${i}" data-k="${k}" data-i="${i}" data-text value="${esc(x.t)}" placeholder="${ph}" aria-label="${ph}"></div>`;
+const check=(id,label,on)=>`<label class="row"><input type="checkbox" id="h-${id}" data-h="${id}" ${on?'checked':''}> ${label}</label>`;
+function ticks(month){const y=date(sel).getFullYear();let done=0,total=0;const n=new Date(y,month+1,0).getDate();for(let i=1;i<=n;i++){const s=iso(new Date(y,month,i)),h=day(s).hab||{};const keys=HAB.map(x=>x[0]).concat(tuition(s)?['tui']:[]);total+=keys.length;done+=keys.filter(k=>h[k]).length}return[done,total]}
+function pie(){const m=date(sel).getMonth(),[d,t]=ticks(m),p=d/t*100;return `<div class="card"><h2>${fmt(sel,{month:'long'})} progress</h2><div role="img" aria-label="${Math.round(p)}% done" style="width:190px;aspect-ratio:1;border-radius:50%;margin:0 auto 12px;background:conic-gradient(var(--rose) ${p}%,var(--blush) 0)"></div><div class="big" style="text-align:center">${Math.round(p)}%</div><div class="muted" style="text-align:center">${d} of ${t} ticks done</div></div>`}
+function sleep(){const{bed,wake}=day();if(!bed||!wake)return'Add both times';const m=s=>+s.slice(0,2)*60+ +s.slice(3);const x=(m(wake)-m(bed)+1440)%1440;return Math.floor(x/60)+'h '+x%60+'m'}
+const timer=()=>app().timer;
+const length=()=>app().len||60;
+const used=t=>Math.min(t.len,t.used+(t.start?Math.floor((Date.now()-t.start)/1000):0));
+const clockText=n=>[Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(x=>String(x).padStart(2,'0')).join(':');
+const hm=m=>Math.floor(m/60)+'h '+m%60+'m';
+let notice='',audio;
+function studyCard(x){const t=timer(),m=day().studyMin||0,left=t?t.len-used(t):length()*60;
+const num=(id,label,v,max)=>`<label>${label}<input type="number" inputmode="numeric" id="${id}${x}" data-${id} data-len min="0" max="${max}" value="${v}"></label>`;
+return `<div class="card"><h2>Study timer</h2><div class="big clock" role="timer">${clockText(left)}</div>
+${t?`<div class="muted">${t.start?'Counting down':'Paused'}</div>`:`<div class="row">${num('th','Hours',Math.floor(length()/60),12)}${num('tm','Minutes',length()%60,59)}</div>`}
+<div class="row wrap" style="margin-top:8px">${t?`<button data-act="${t.start?'pause':'resume'}" class="on">${t.start?'Pause':'Resume'}</button><button data-act="finish">Finish and save</button><button data-act="cancel">Cancel</button>`:'<button data-act="start" class="on">Start timer</button>'}</div>
+${notice?`<p role="status"><b>${notice}</b></p>`:''}
+<div class="muted">Studied on this day: ${hm(m)} of 4h</div><div class="bar"><i style="width:${Math.min(100,m/2.4)}%"></i></div><div class="row wrap"><button data-act="sound">Play finish sound</button><button data-act="m30">Add 30 min</button><button data-act="m-30">Take off 30 min</button></div></div>`}
+function save(){const t=timer(),m=Math.floor(used(t)/60);put('app',{timer:null});addStudy(t.date,m);return m}
+function tick(){const t=timer();if(!t||!t.start)return;
+if(used(t)>=t.len){notice='Time is up. '+hm(save())+' added.';chime();return render()}
+document.querySelectorAll('.clock').forEach(c=>c.textContent=clockText(t.len-used(t)))}
+function addStudy(s,n){const m=Math.max(0,(day(s).studyMin||0)+n);put(s,{studyMin:m,hab:{...day(s).hab,study:m>=240}})}
+function points(s){const d=day(s),h=d.hab||{};
+const tasks=HAB.map(x=>x[0]).concat(tuition(s)?['tui']:[]).concat(revOn(s).map(r=>r.id),ttOn(s)?['tt0','tt1','tt2','tt3']:[]).filter(k=>h[k]).length;
+const hours=Math.floor((d.studyMin||0)/60),glasses=Math.min(6,Math.floor((d.water||0)/250));
+const rows=[['Tasks ticked',tasks,3],['Hours studied',hours,2],['Feeling picked',d.mood?1:0,5],['Glasses of water (up to 6)',glasses,5]];
+return{rows,total:rows.reduce((t,x)=>t+x[1]*x[2],0)}}
+const unitDone=(name,u,l)=>l.every(t=>(app().topics||{})[name+'|'+u+'|'+t]);
+const doneUnits=()=>TOPICS.flatMap(([name,us])=>us.filter(([u,l])=>unitDone(name,u,l)).map(([u])=>name+': '+u));
+const allPoints=()=>Object.keys(data).filter(k=>k!=='app').reduce((t,k)=>t+points(k).total,0)+10*doneUnits().length;
+const AM='09:00',PM='13:30';
+const P=(d,t,n)=>({at:new Date(`2027-${d}T${t}`),n});
+const EXAMS=[
+['Maths (Higher)',[P('05-14',AM,'Paper 1'),P('05-27',AM,'Paper 2'),P('06-14',AM,'Paper 3')]],
+['Biology triple (Higher)',[P('05-11',AM,'Paper 1'),P('06-10',AM,'Paper 2')]],
+['Chemistry triple (Higher)',[P('05-17',AM,'Paper 1'),P('06-15',AM,'Paper 2')]],
+['Physics triple (Higher)',[P('05-25',AM,'Paper 1'),P('06-18',AM,'Paper 2')]],
+['Computer Science',[P('05-10',AM,'Paper 1'),P('05-19',PM,'Paper 2')]],
+['French (Foundation)',null],
+['Geography',[P('05-18',AM,'Paper 1'),P('05-26',PM,'Paper 2'),P('06-10',PM,'Paper 3')]],
+['Further Maths',[P('06-08',PM,'Paper 1'),P('06-15',PM,'Paper 2')]],
+['English Literature',[P('05-12',AM,'Paper 1'),P('05-19',AM,'Paper 2')]],
+['English Language',[P('05-24',AM,'Paper 1'),P('06-08',AM,'Paper 2')]],
+['Statistics',[P('06-07',PM,'Paper 1'),P('06-16',AM,'Paper 2')]]];
+const SPEAK={AQA:P('04-12',AM,'Speaking window opens (your school sets the day)'),Edexcel:P('04-15',AM,'Speaking window opens (your school sets the day)')};
+const FRENCH={AQA:[SPEAK.AQA,P('05-26',AM,'Listening'),P('05-26',AM,'Reading'),P('06-08',PM,'Writing')],Edexcel:[SPEAK.Edexcel,P('05-26',AM,'Listening'),P('06-08',PM,'Reading'),P('06-14',PM,'Writing')]};
+const board=n=>(app().boards||{})[n]||DEFAULT_BOARD[n]||'';
+const papers=([n,p])=>p||FRENCH[board(n)==='Edexcel'?'Edexcel':'AQA'];
+const next=e=>papers(e).find(x=>x.at>Date.now());
+const until=at=>{const x=Math.max(0,Math.floor((at-Date.now())/1000));return `<span class="cd">${[[Math.floor(x/86400),'days'],[Math.floor(x/3600)%24,'hours'],[Math.floor(x/60)%60,'min'],[x%60,'sec']].map(([v,l])=>`<span><b>${v}</b>${l}</span>`).join('')}</span>`};
+const when=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+(d.getHours()<12?', morning':', afternoon');
+function examTick(){document.querySelectorAll('[data-until]').forEach(e=>e.innerHTML=until(+e.dataset.until))}
+const examCount=x=>x?`<span data-until="${+x.at}">${until(x.at)}</span><span class="muted">${when(x.at)}</span>`:'<div class="muted">All papers done. Well done!</div>';
+// five seconds of soft, slow notes
+function chime(){try{audio=audio||new AudioContext();audio.resume();const t0=audio.currentTime+.05;[523.25,659.25,783.99,880,783.99,1046.5].forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain(),t=t0+i*.6;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.15);g.gain.exponentialRampToValueAtTime(.001,t0+5);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t0+5)})}catch(e){}}
+const today=()=>iso(new Date());
+const TOPICS=[["Maths", [["Number", ["Rationalise the Denominator", "Calculating with Surds", "Recurring Decimals to Fractions", "Surds and Brackets", "Upper and Lower Bounds", "Fractional Indices", "Error Intervals", "Standard Form", "HCF and LCM", "Prime Factorisation", "Ordering Fractions"]], ["Algebra", ["Algebraic Fractions (Equations)", "Algebraic Fractions (Simplifying)", "Algebraic Fractions (Operations)", "Algebraic Proof", "Completing the Square (Tricky ones!)", "Completing the Square", "Find a Turning Point by completing the square", "Solving Quadratics By Completing the Square", "The Quadratic Formula", "Quadratic Inequalities", "Non-linear Simultaneous Equations", "Simultaneous Equations", "Expanding Triple Brackets", "Expanding Double Brackets", "Equations (Unknowns on both sides)", "Linear Equations (with fractions)", "Linear Equations (2 step and Brackets)", "Linear Equations (one step)", "Solving Inequalities", "Inequality Diagrams", "Inequalities and Regions", "Function Notation", "Functions and Equations", "Composite Functions", "Inverse Functions", "Iteration"]], ["Graphs and sequences", ["Equation of a Tangent to a Circle", "Equation of a Circle", "Speed Time Graphs", "Transformations of Graphs", "Trigonometric Graphs", "Quadratic Graphs", "Equations of Perpendicular Lines", "Equations of Parallel Lines", "Equation of a line (y = mx + c)", "Drawing Straight Line Graphs", "Sequences - Quadratic nth term", "Sequences - nth term", "Sequences - Generating", "Sequences - Term to term Rule", "Types of Sequences", "Diagram Sequences"]], ["Ratio and proportion", ["Proportionality (Direct/Inverse)", "Compound Interest", "Percentage Change", "Reverse Percentages", "Increasing/Decreasing by a Percentage", "Percentage of an Amount", "Ratio in the form n : 1", "Relate Ratios to Fractions & Percentages", "Working with Ratio", "Write and Simplify Ratios"]], ["Geometry and measures", ["Circle Theorem Proofs", "Circle Theorems", "Vectors (Higher)", "3D Trig and Pythagoras", "Area of a Triangle (Using Trig)", "Cosine Rule", "Sine Rule", "Trigonometry - SOHCAHTOA", "Exact Trig Values", "Similar Areas/Volumes", "Similar Triangles", "Similar Shapes", "Enlargements (Negative Scale Factor)", "Enlargements", "Reflections", "Rotations", "Translations", "Angles in Parallel Lines", "Angles in Polygons", "Angles in Quadrilaterals", "Angles in Triangles", "Angle Facts", "Bearings", "Loci", "Constructions", "Measuring Lines and Angles", "Sectors (Area/Arc Length)", "Area and Circumference", "Area of Shapes", "Compound Shapes", "Volume and Surface Area of Cones", "Volume and Surface Area of Cylinders", "Volume and Surface Area of Prisms", "Volume and Surface Area of Pyramids", "Volume and Surface Area of Spheres", "Volume and Surface Area of Cuboids"]], ["Probability and statistics", ["Conditional Probability", "Probability Tree Diagrams", "Sets and Venn Diagrams", "Capture-Recapture", "Drawing Histograms", "Interpreting Histograms", "Box Plots and Quartiles", "Cumulative Frequency Diagrams", "Averages from Grouped Frequency Tables", "Averages from Frequency Tables", "Averages and the Range", "Reverse Mean", "Drawing Pie Charts", "Frequency Polygons", "Stem and Leaf Diagrams"]]]], ["Biology", [["Cell biology", ["Cell Structure", "Specialised Cells & Differentiation", "Microscopy", "Magnification & Units", "Mitosis", "Stem Cells", "Stem Cells in Medicine", "Binary Fission", "Culturing Microorganisms", "Diffusion", "Osmosis", "Active Transport", "Surface Area to Volume Ratio", "Exchange Surfaces"]], ["Organisation", ["Levels of Organisation", "Biological Molecules", "The Digestive System", "Enzymes", "Digestive Enzymes", "Food Tests", "Lungs & Gas Exchange", "The Heart & Circulatory System", "Blood Vessels", "Blood", "Cardiovascular Disease", "Health & Disease", "Non-Communicable Disease", "Cancer", "Leaf Structure", "Transport in Plants", "Transpiration"]], ["Infection and response", ["Communicable Disease & Pathogens", "Preventing the Spread of Disease", "Viral Diseases", "Bacterial, Protist & Fungal Diseases", "The Immune System", "Vaccination", "Antibiotics & Painkillers", "Developing New Medicines", "Monoclonal Antibodies", "Pregnancy Testing", "Plant Diseases & Defences", "Mineral Requirements"]], ["Bioenergetics", ["Photosynthesis", "Rate of Photosynthesis", "Aerobic & Anaerobic Respiration", "Response to Exercise"]], ["Homeostasis and response", ["Homeostasis", "The Nervous System & Reflexes", "The Brain", "The Eye: Structure & Iris Reflex", "The Eye: Accommodation & Defects", "Thermoregulation", "The Endocrine System", "Regulating Blood Glucose", "Diabetes", "Kidneys, Excretion & Water Balance", "Kidney Failure", "Puberty & the Menstrual Cycle", "Contraception", "Fertility Treatment", "Adrenaline & Thyroxine", "Plant Hormones & Tropisms", "Uses of Plant Hormones"]], ["Inheritance and evolution", ["DNA & the Genome", "Structure of DNA", "Protein Synthesis", "Mutations", "The Human Genome", "Sexual & Asexual Reproduction", "Meiosis", "Advantages of Sexual & Asexual Reproduction", "Sex Determination", "Alleles & Phenotype", "Genetic Diagrams", "Family Pedigrees", "Inherited Disorders & Screening", "The Work of Mendel", "Variation", "Natural Selection & Evolution", "Darwin & Wallace", "Evidence for Evolution", "Antibiotic Resistance", "Fossils & Extinction", "Selective Breeding", "Genetic Engineering", "Benefits & Risks of GM", "Cloning Animals", "Cloning Plants", "Classification & Naming"]], ["Ecology", ["Communities & Competition", "Abiotic & Biotic Factors", "Adaptations", "Food Chains & Food Webs", "The Water Cycle", "The Carbon Cycle", "Decay & Decomposition", "Human Impact on Biodiversity", "Land Use & Deforestation", "Global Warming", "Maintaining Biodiversity", "Trophic Levels", "Biomass Transfer & Pyramids", "Food Security", "Industrial Fermentation"]], ["Required practicals", ["Using a Microscope", "Osmosis in Plant Tissue", "Food Tests", "pH, Temperature & Enzyme Activity", "Culturing Microorganisms & Antimicrobials", "Rate of Photosynthesis", "Plant Responses & Tropisms", "Reaction Time", "Field Sampling with Quadrats", "Distribution Along a Transect", "Temperature and the Rate of Decay"]]]], ["Chemistry", [["Atoms and the periodic table", ["Atoms & Subatomic Particles", "Isotopes & Relative Atomic Mass", "Chemical Formulae", "Elements, Compounds & Mixtures", "Chemical Equations", "Filtration & Crystallisation", "Distillation", "Development of the Atomic Model", "Electronic Structure", "Development of the Periodic Table", "The Modern Periodic Table", "Metals & Non-Metals", "Group 1: Alkali Metals", "Group 7: Halogens", "Group 0: Noble Gases", "Transition Metals"]], ["Bonding and structure", ["States of Matter & Changing State", "Formation of Ions", "Ionic Bonding", "Ionic Compounds", "Covalent Bonding", "Simple & Giant Covalent Structures", "Metallic Bonding & Alloys", "Diamond & Graphite", "Graphene & Fullerenes", "Nanoparticles"]], ["Quantitative chemistry", ["Conservation of Mass", "Relative Formula Mass", "The Mole", "Reacting Mass Calculations", "Limiting Reactants", "Concentration of Solutions", "Percentage Yield", "Atom Economy", "Gas Volume Calculations"]], ["Chemical changes", ["The Reactivity Series", "Redox", "Extracting Metals from Their Ores", "Ionic & Half Equations", "Acids, Bases & the pH Scale", "Titrations", "Titration Calculations", "Strong & Weak Acids", "Reactions of Acids", "Making Soluble Salts", "Electrolysis of Molten Compounds", "Extracting Aluminium", "Electrolysis of Aqueous Solutions"]], ["Energy changes", ["Exothermic & Endothermic Reactions", "Bond Energy Calculations", "Cells & Batteries", "Fuel Cells"]], ["Rates and equilibrium", ["Rate of Reaction & Measuring It", "Calculating Rate from Graphs", "Rate Factors & Collision Theory", "Reversible Reactions & Equilibrium", "Changing the Position of Equilibrium"]], ["Organic chemistry", ["Crude Oil & Hydrocarbons", "Fractional Distillation", "Alkanes & Combustion", "Cracking", "Reactions of Alkenes", "Addition Polymers", "Alcohols", "Carboxylic Acids", "Esters", "Condensation Polymers", "Naturally Occurring Polymers"]], ["Chemical analysis", ["Purity & Formulations", "Chromatography & Rf Values", "Tests for Gases", "Tests for Cations", "Tests for Anions", "Instrumental Analysis"]], ["Atmosphere", ["Evolution of the Atmosphere", "Greenhouse Gases & Climate Change", "Carbon Footprints", "Air Pollution"]], ["Using resources", ["Finite & Sustainable Resources", "Potable Water", "Waste Water Treatment", "Evaluating Extraction Methods", "Life Cycle Assessments", "Reuse & Recycling", "Corrosion & Rusting", "Ceramics, Polymers & Composites", "Comparing & Choosing Materials", "The Haber Process", "Fertilisers"]], ["Practicals and working scientifically", ["Paper Chromatography & Rf Values", "Preparing a Soluble Salt", "Acid-Alkali Titration", "Electrolysis of Aqueous Solutions", "Temperature Changes", "Rate by Gas Collection or Mass Loss", "Rate by Timing to an End Point", "Identifying Ions", "Purifying a Water Sample", "Variables & Controls", "Accuracy, Precision & Error", "Evaluating a Method", "Graphs & Conclusions", "Correlation & Cause"]]]], ["Physics", [["Energy", ["Energy Stores & Systems", "Energy Transfer Examples", "Kinetic Energy", "Gravitational Potential Energy", "Transfer Between KE & GPE", "Elastic Potential Energy", "Specific Heat Capacity", "Conservation of Energy", "Power", "Conduction, Convection & Radiation", "Reducing Unwanted Energy Transfers", "Efficiency", "Energy Resources Introduction", "Fossil Fuels & Nuclear Energy", "Wind & Solar", "Geothermal Power", "Hydroelectricity & Tidal Barrages", "Biofuels"]], ["Electricity", ["Circuits Introduction", "Charge, Current & Time", "V = IR Equation & I-V Graphs", "Components", "Series Circuits", "Parallel Circuits", "AC & DC Current", "Mains Wiring & Safety", "Energy & Power Formulas", "How Appliances Transfer Energy", "National Grid", "Static Electricity - Charging", "Electric Fields"]], ["Particle model of matter", ["Density", "The Particle Model", "Internal Energy & Changes of State", "Specific Latent Heat", "Factors Affecting Gas Pressure", "Pressure & Volume"]], ["Atomic structure", ["Atomic Structure & Isotopes", "Developing the Model of the Atom", "Alpha, Beta & Gamma Radiation", "Nuclear Decay Equations", "Radioactive Decay & Half-Life", "Why Radiation Is Harmful", "Using Radiation in Medicine", "Nuclear Fission", "Nuclear Fusion"]], ["Forces", ["Scalar & Vector Quantities", "Contact & Non-Contact Forces", "Friction", "Mass, Weight & Gravity", "Resultant Forces", "Resolving Vectors", "Work Done", "Hooke's Law & Spring Constant", "Moments - The Turning Effect", "Moments - Seesaws & Gears", "Pressure Equation & How It Works", "Liquid Pressure & Upthrust", "Atmospheric Pressure", "Speed, Velocity & Displacement", "Distance-Time Graphs", "Acceleration", "Velocity-Time Graphs", "Terminal Velocity", "Newton's 1st & 2nd Laws", "Newton's 3rd Law", "Stopping Distances", "Reaction Times", "Momentum - Conservation", "Momentum & Force"]], ["Waves", ["Longitudinal & Transverse Waves", "Measuring the Speed of Sound", "Reflection", "Refraction", "Sound Waves & Hearing", "Ultrasound", "Seismic Waves", "Electromagnetic Waves", "Radio Waves", "Microwaves & Infrared", "UV Light", "X-Rays & Gamma Rays", "Dangers of Electromagnetic Radiation", "How Lenses Work", "How to Draw Ray Diagrams", "Visible Light & Colour", "Absorbing & Emitting Radiation"]], ["Magnetism and electromagnetism", ["Magnets & Magnetic Fields", "Permanent & Induced Magnets", "Electromagnetism", "Motor Effect", "How the Electric Motor Works", "The Generator Effect", "Alternators & Dynamos", "Loudspeakers & Microphones", "How Transformers Work", "Transformer Calculation"]], ["Space physics", ["The Solar System & the Universe", "Life Cycle of Stars", "Orbits", "Red Shift", "The Origin of the Universe"]], ["Required practicals", ["Specific Heat Capacity", "Thermal Insulation", "Infrared Radiation & Absorption (Leslie Cube)", "Density of Solids & Liquids", "I-V Characteristics of Components", "Resistance of a Wire", "Series & Parallel Circuits", "Force & Extension (Hooke's Law)", "Force, Mass & Acceleration (F = ma)", "Waves in Water & in a Solid", "Reflection & Refraction of Light"]]]], ["Computer Science", [["Paper 1: Systems architecture", ["Computer Systems & Embedded Systems", "The CPU & Fetch-execute Cycle", "CPU Performance"]], ["Paper 1: Memory and storage", ["Primary Storage (RAM & ROM)", "Secondary Storage", "Units of Data Storage", "Binary Numbers", "Binary Arithmetic", "Hexadecimal Numbers", "Characters", "Images", "Sound", "Compression"]], ["Paper 1: Networks, connections and protocols", ["LANs & WANs", "Network Hardware", "Network Models", "Network Topologies", "Network Protocols", "The Internet & Cloud"]], ["Paper 1: Network security", ["Network Attacks & Malware", "Social Engineering & SQL Injection", "Preventing Security Vulnerabilities"]], ["Paper 1: Systems software", ["Operating Systems", "Utility Software"]], ["Paper 1: Impacts of digital technology", ["Privacy, Censorship & Surveillance", "Social Wellbeing, Health & Digital Divide", "Environmental Issues", "Computer Legislation", "Open Source & Proprietary Software"]], ["Paper 2: Algorithms", ["Computational Thinking", "Pseudocode", "Flowcharts", "Search Algorithms", "Sorting Algorithms"]], ["Paper 2: Programming fundamentals", ["Data Types", "Operators", "Constants & Variables", "String Manipulation", "IF & SWITCH", "Loops", "Boolean Operations", "Random Number Generation", "Arrays", "File Handling", "Records", "SQL", "Subprograms"]], ["Paper 2: Robust programs", ["Structured Programming", "Defensive Design", "Testing", "Trace Tables"]], ["Paper 2: Boolean logic", ["Logic Gates", "Logic Circuits"]], ["Paper 2: Languages and IDEs", ["Programming Languages & Translators", "Integrated Development Environments"]]]], ["Geography", [["Natural hazards", ["Introduction to Natural Hazards", "Effects of Natural Hazards"]], ["Tectonic hazards", ["Plate Tectonics", "Volcanic Eruptions & Earthquakes", "Managing Tectonic Hazards"]], ["Weather hazards", ["Global Atmospheric Circulation", "Tropical Storms", "How Climate Change Affects Tropical Storms", "UK Extreme Weather"]], ["Climate change", ["Evidence of Climate Change", "Causes of Climate Change", "Impacts of Climate Change", "Managing Climate Change"]], ["Ecosystems", ["Introduction to Ecosystems", "Global-scale Ecosystems"]], ["Tropical rainforests", ["Characteristics of Tropical Rainforests", "Adaptations to Tropical Rainforests", "Management of Tropical Rainforests"]], ["Hot deserts", ["Characteristics of Hot Deserts", "Adaptations to Hot Deserts", "Causes & Management of Desertification"]], ["Cold environments", ["Characteristics of Polar & Tundra Environments", "Adaptations to Cold Environments", "Management of Cold Environments"]], ["UK physical landscapes", ["UK Physical Landscapes"]], ["Coastal landscapes", ["Processes Shaping the Coast", "Coastal Landforms", "Management of Coastal Landscapes"]], ["River landscapes", ["The Shape of River Valleys", "Erosion, Transportation & Deposition", "River Landforms from Erosion", "River Landforms from Erosion & Deposition", "River Landforms from Deposition", "How to Identify River Landforms on a Map", "Rainfall, Discharge & Flooding", "Flood Management"]], ["Glacial landscapes", ["Glacial Processes", "Glacial Landforms", "How to Identify Glacial Landforms on a Map", "Uses of Glacial Landscapes"]], ["Urban issues and challenges", ["Global Urbanisation Patterns", "Urban Sustainability"]], ["The changing economic world", ["How to Measure Development", "The Demographic Transition Model", "Causes & Consequences of Uneven Development", "How to Reduce the Global Development Gap"]], ["Resource management", ["Global Resource Distribution", "Resources in the UK: Food", "Resources in the UK: Water", "Resources in the UK: Energy"]], ["Food", ["Global Patterns in Food Demand", "Insecurity in Food Supply", "How to Increase Food Supply", "How to Make Food Supply Sustainable"]], ["Water", ["Global Patterns in Water Demand", "Insecurity in Water Supply", "How to Increase Water Supply", "How to Make Water Supply Sustainable"]], ["Energy", ["Global Patterns in Energy Supply & Demand", "How to Increase Renewable Energy Supply", "How to Increase Non-renewable Energy Supply", "How to Make Energy Supply Sustainable"]]]]];
+const DEFAULT_BOARD={'Maths (Higher)':'Edexcel','Biology triple (Higher)':'AQA','Chemistry triple (Higher)':'AQA','Physics triple (Higher)':'AQA','Computer Science':'OCR','Geography':'AQA'};
+const openTopics=new Set();
+document.addEventListener('toggle',e=>{const n=e.target.dataset?.subject;if(n)openTopics[e.target.open?'add':'delete'](n)},true);
+// The user's own weekly timetable (Sunday first), repeated until the last science exam. 1 Jan is a rest day.
+const TT=[['French','English Lit','Biology / Chemistry','Weak-topic catch-up'],['English Lit','French','Maths','Geography'],['English Lang','Statistics','French','English Lit'],['Maths','English Lit','French','Biology'],['English Lang','Geography','Maths','Chemistry'],['French','English Lit','Computer Science','Statistics'],['English Lang','Physics','Maths','Geography']];
+const TTD=[['Listening & reading review','Quotes & essays','Weak-topic review','Fix errors from the week'],['Quotes & character mind-maps','Vocab & high-frequency verbs','Weak-topic practice questions','Case study flashcards'],['Reading analysis questions','Past paper questions + mark scheme','Writing & grammar/tenses','Timed paragraph/essay plan'],['Problem-solving & grade 7-9 questions','Theme analysis & context','Speaking questions & roleplay prep','Active recall & required practicals'],['Creative/transactional writing','6/8/9-mark evaluation questions','Non-calculator past paper questions','Calculations & mark-scheme terms'],['Past paper: listening & reading','Full timed essay + self-mark','Coding/algorithms + theory','Diagrams, data & interpretation'],['Full timed questions','Equations & exam questions','Full timed past paper','Timed paper section']];
+const TIMES=['12:00-13:00','13:15-14:15','16:15-17:15','17:30-18:30'];
+const ttOn=s=>s>='2026-12-29'&&s<='2027-06-18'&&s!=='2027-01-01'?TT[date(s).getDay()]:null;
+const free=s=>!!holiday(s)||[0,6].includes(date(s).getDay());
+const SHORT={'English Lit':'Lit','English Lang':'Lang','French':'French','Maths':'Maths','Geography':'Geog','Statistics':'Stats','Computer Science':'CS','Biology':'Bio','Chemistry':'Chem','Physics':'Phys','Biology / Chemistry':'Bio/Chem','Weak-topic catch-up':'Catch-up'};
+// Science: new sets of 3 topics go on that subject's timetable day (Paper 2, then Paper 1, then practicals), finishing by 9 May.
+// Tests go on the quietest science day 3-5 and 6-9 days later.
+const REV=(()=>{const slots={Biology:[],Chemistry:[],Physics:[]},sci=s=>[0,3,4,6].includes(date(s).getDay());let sun=0;
+for(let d='2026-12-29';d<='2027-05-09';d=add(d,1)){const w=date(d).getDay();if(w===3)slots.Biology.push(d);if(w===4)slots.Chemistry.push(d);if(w===6)slots.Physics.push(d);if(w===0)slots[sun++%2?'Chemistry':'Biology'].push(d)}
+const out={},put=(d,o)=>(out[d]=out[d]||[]).push(o),news=[];let id=0;
+[['Biology','bio',[[5,7,4],[0,4],[7]]],['Chemistry','che',[[5,10],[0,5],[10]]],['Physics','phy',[[4,8],[0,4],[8]]]].forEach(([sub,cls,ranges])=>{const sets=[];ranges.forEach((r,p)=>{const all=TOPICS.find(x=>x[0]===sub)[1],t=all.slice(r[0],r[1]).concat(r.length>2?[all[r[2]]]:[]).flatMap(u=>u[1]);for(let i=0;i<t.length;i+=3)sets.push({sub,cls,label:['Paper 2','Paper 1','Practicals'][p],topics:t.slice(i,i+3)})});
+sets.forEach((o,i)=>{const start=slots[sub][Math.floor(i*slots[sub].length/sets.length)],k='bk'+id++;put(start,{...o,step:'Revise',tag:'D1',id:k});news.push([start,o,k])})});
+news.sort((x,y)=>x[0]<y[0]?-1:x[0]>y[0]?1:0).forEach(([start,o,k])=>[[3,5,'Test 1','D4'],[6,9,'Test 2','D7']].forEach(([lo,hi,step,tag])=>{const days=[];for(let n=lo;n<=hi;n++){const d=add(start,n);if(sci(d))days.push(d)}const d=days.sort((x,y)=>(out[x]||[]).length-(out[y]||[]).length)[0];put(d,{...o,step,tag,id:k+'-'+tag})}));
+return out})();
+const CHAPTER={'Inheritance and evolution':'Inheritance, variation and evolution','Rates and equilibrium':'The rate and extent of chemical change','Atmosphere':'Chemistry of the atmosphere'};
+const chapter=u=>CHAPTER[u]||u;
+const revOn=s=>REV[s]||[];
+const revText=r=>`${r.step}: ${r.sub} ${r.label}: ${r.topics.join('; ')}`;
+const views={
+'Topics completed'(){const got=app().topics||{};
+return `<h1>Topics completed</h1><p class="sub">Tick a topic once you have revised it. Finish every topic in a unit to earn 10 astro points.</p>`+TOPICS.map(([name,us])=>{const keys=us.flatMap(([u,l])=>l.map(t=>name+'|'+u+'|'+t)),n=keys.filter(k=>got[k]).length;
+return `<div class="card" style="margin-bottom:12px"><h2>${name} <span class="muted">${name==='Computer Science'?'OCR':name==='Maths'?'Edexcel higher':'AQA'}</span></h2><b>${n} of ${keys.length} topics done</b><div class="bar"><i style="width:${100*n/keys.length}%"></i></div><details data-subject="${name}" ${openTopics.has(name)?'open':''}><summary>Show topics</summary>${us.map(([u,l])=>`<h3>${esc(chapter(u))}${unitDone(name,u,l)?' ⭐ +10':''}</h3>${l.map(t=>{const k=esc(name+'|'+u+'|'+t);return `<label class="row"><input type="checkbox" id="tp-${k}" data-topic="${k}" ${got[name+'|'+u+'|'+t]?'checked':''}> ${esc(t)}</label>`}).join('')}`).join('')}</details></div>`}).join('')},
+'Exam timer'(){const all=EXAMS.flatMap(e=>papers(e).map(p=>({...p,s:e[0]}))).filter(p=>p.at>Date.now()).sort((a,b)=>a.at-b.at)[0];
+return `<h1>Exam timer</h1><p class="sub">Summer 2027 GCSEs</p>${all?`<div class="card" style="margin-bottom:14px"><h2>Next exam: ${all.s}</h2><b>${all.n}</b><br>${examCount(all)}</div>`:''}<div class="grid">${EXAMS.map(e=>{const n=e[0];return `<div class="card"><h2>${n}</h2>${papers(e).filter(p=>p.at>Date.now()).map(p=>`<p style="margin:10px 0"><b>${p.n}</b>${examCount(p)}</p>`).join('')||examCount()}<label class="muted">Exam board <select id="b-${n.replace(/\W/g,'')}" data-board="${n}">${['','AQA','Edexcel','OCR','Eduqas'].map(b=>`<option value="${b}" ${board(n)===b?'selected':''}>${b||'Not confirmed'}</option>`).join('')}</select></label></div>`}).join('')}</div><p class="muted">Dates are from the boards' 2027 timetables. Check them against your own exam timetable from school. French speaking is on a day your school chooses, and French shows AQA dates unless you pick Edexcel.</p>`},
+'Test results'(){const all=(app().tests||[]).map((x,i)=>({...x,i})).reverse();
+const form=`<div class="card" style="margin-bottom:14px"><h2>Add a result</h2><form data-test><div class="grid" style="gap:8px;margin-bottom:10px"><label>Subject<select name="subject" id="t-subject" required style="width:100%"><option value="">Choose a subject</option>${EXAMS.map(e=>`<option>${e[0]}</option>`).join('')}</select></label><label>Which test?<input name="title" id="t-title" placeholder="Mock 1, Paper 2" required></label><label>Grade<select name="grade" id="t-grade" required style="width:100%"><option value="">Choose a grade</option>${['9','8','7','6','5','4','3','2','1','U'].map(g=>`<option>${g}</option>`).join('')}</select></label><label>Marks I got<input name="got" id="t-got" type="number" inputmode="numeric" min="0" step="0.5" placeholder="Optional"></label><label>Out of<input name="max" id="t-max" type="number" inputmode="numeric" min="1" step="0.5" placeholder="Optional"></label></div><div class="row"><input name="note" id="t-note" placeholder="What to work on next (optional)" aria-label="What to work on next"></div><button class="on">Save result</button></form></div>`;
+const cards=EXAMS.map(e=>e[0]).map(n=>{const r=all.filter(x=>x.subject===n);if(!r.length)return '';return `<div class="card"><h2>${n}</h2><div class="muted">Latest grade</div><div class="big">${esc(r[0].grade)}</div>${r.map(x=>`<div class="row" style="align-items:flex-start;border-top:1px solid var(--line);padding-top:8px"><span style="flex:1"><b>${esc(x.title)}</b>: grade ${esc(x.grade)}${x.got!==''&&x.max!==''?`, ${x.got}/${x.max} (${Math.round(100*x.got/x.max)}%)`:''}${x.note?'<br><span class="muted">Next: '+esc(x.note)+'</span>':''}</span><button data-deltest="${x.i}">Remove</button></div>`).join('')}</div>`}).join('');
+return `<h1>Test results</h1><p class="sub">Record your mocks and class tests.</p>${form}<div class="grid">${cards||'<p class="muted">No results yet.</p>'}</div>`},
+'Astro points'(){const all=allPoints(),p=points(sel),lvl=Math.floor(all/100)+1;
+return `<h1>Astro points</h1><p class="sub">Every tick takes you further into space.</p><div class="grid">
+<div class="card"><h2>Your total</h2><div class="big">⭐ ${all}</div><div class="muted">Level ${lvl}. ${lvl*100-all} points to level ${lvl+1}.</div><div class="bar"><i style="width:${all%100}%"></i></div></div>
+<div class="card"><h2>Units completed: ${doneUnits().length}</h2><div class="big">⭐ ${10*doneUnits().length}</div><div class="muted">10 points for each finished unit.</div>${doneUnits().map(u=>`<div class="row">${esc(u)}</div>`).join('')}</div>
+<div class="card"><h2>${fmt(sel,{weekday:'short',day:'numeric',month:'short'})}: ${p.total} points</h2>${p.rows.map(([l,n,v])=>`<div class="row"><span style="flex:1">${l} <span class="muted">${n} × ${v}</span></span><b>${n*v}</b></div>`).join('')}</div>
+<div class="card"><h2>How to earn</h2><p>Each task ticked: 3<br>Each full hour of study: 2<br>Picking how you feel: 5 a day<br>Each glass of water: 5, up to 6 glasses a day<br>Each unit completed in Topics completed: 10</p></div></div>`},
+Today(){const d=day(),h=d.hab||{},dow=(date(sel).getDay()+6)%7,hr=new Date().getHours();
+let w=`<button data-act="prev" aria-label="Previous week">‹</button>`;
+for(let i=0;i<7;i++){const x=date(sel);x.setDate(x.getDate()-dow+i);const s=iso(x),out=s<'2026-12-01'||s>'2027-12-31';w+=`<button data-d="${s}" class="${s===sel?'on':''}" ${out?'disabled':''}>${fmt(s,{weekday:'short'})}<br><b>${x.getDate()}</b></button>`}
+w+=`<button data-act="next" aria-label="Next week">›</button>`;
+return `<h1>Good ${hr<12?'morning':hr<18?'afternoon':'evening'}</h1><p class="sub">${fmt(sel,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p><div class="row"><button data-tab="Astro points">⭐ ${allPoints()} astro points (${points(sel).total} this day)</button></div><div class="row"><button data-act="yd" ${sel==='2026-12-01'?'disabled':''}>← Previous day</button><button data-act="tm" ${sel==='2027-12-31'?'disabled':''}>Next day →</button></div><div class="week">${w}</div><div class="grid">
+${eventsOn(sel).length||holiday(sel)?`<div class="card"><h2>On this day</h2>${holiday(sel)?`<p>${holiday(sel)}: no tuition</p>`:''}${eventsOn(sel).map(([t,n])=>`<p>${ev(t,n)}</p>`).join('')}</div>`:''}<div class="card"><h2>Today's tasks</h2>${HAB.map(([k,l])=>check(k,l,h[k])).join('')}${tuition(sel)?check('tui','Attend '+tuition(sel),h.tui):''}</div>
+${ttOn(sel)?`<div class="card"><h2><span class="rv tim">Revision timetable</span></h2>${ttOn(sel).map((n,i)=>check('tt'+i,`<span>${free(sel)?`<span class="muted">${TIMES[i]}</span><br>`:''}<b>${n}</b>: ${TTD[date(sel).getDay()][i]}</span>`,h['tt'+i])).join('')}</div>`:''}${revOn(sel).length?`<div class="card"><h2>Science topics (1-4-7)</h2>${revOn(sel).map(r=>check(r.id,`<span class="rv ${r.cls}">${esc(revText(r))}</span>`,h[r.id])).join('')}</div>`:''}
+${studyCard(1)}
+<div class="card"><h2>Water</h2><div class="big">${((d.water||0)/1000).toFixed(2)} L</div><div class="bar"><i style="width:${Math.min(100,(d.water||0)/20)}%"></i></div><div class="row"><button data-act="water">Add a 250 ml glass</button><button data-act="unwater">Undo</button></div></div>
+<div class="card"><h2>Sleep</h2><div class="big">${sleep()}</div><div class="row"><label>Bed<input type="time" id="bed" data-f="bed" value="${esc(d.bed)}"></label><label>Woke<input type="time" id="wake" data-f="wake" value="${esc(d.wake)}"></label></div></div>
+<div class="card"><h2>How are you?</h2><div class="row wrap">${['Great','Good','Okay','Tired','Stressed'].map(m=>`<button data-mood="${m}" class="${d.mood===m?'on':''}">${m}</button>`).join('')}</div></div></div>`},
+Calendar(){const m=date(sel).getMonth(),y=date(sel).getFullYear(),first=(new Date(y,m,1).getDay()+6)%7;let c=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<b class="muted">${x}</b>`).join('')+'<span></span>'.repeat(first);
+for(let i=1;i<=new Date(y,m+1,0).getDate();i++){const s=iso(new Date(y,m,i)),n=HAB.filter(([k])=>day(s).hab?.[k]).length;c+=`<button data-d="${s}" data-pop aria-haspopup="dialog" class="${s===sel?'sel':''}">${i}<small class="tui">${tuition(s)?(date(s).getDay()===2?'Lang':'Lit'):''}</small>${eventsOn(s).map(([t,n])=>ev(t,short(n))).join('')}<span class="tags">${ttOn(s)?'<span class="rv tim">Plan</span>':''}${[['bio','Bio'],['che','Chem'],['phy','Phys']].filter(([c])=>revOn(s).some(r=>r.cls===c)).map(([c,n])=>`<span class="rv ${c}">${n}</span>`).join('')}</span><small>${'●'.repeat(n)}</small></button>`}
+return `<h1>${fmt(sel,{month:'long',year:'numeric'})}</h1><div class="row" style="margin:12px 0"><button data-act="pm">Previous month</button><button data-act="nm">Next month</button></div><div class="card"><div class="cal">${c}</div></div><p class="muted"><span class="sch">School events</span> are dark blue and <span class="hin">Hindu festivals</span> are orange. <span class="rv tim">Plan</span> is your revision timetable. <span class="rv bio">Bio</span> <span class="rv che">Chem</span> <span class="rv phy">Phys</span> are science topics. Lang and Lit are tuition. Dots show habits ticked. Tap a date to open its card.</p>`},
+Goals(){return `<h1>My goals</h1><p class="sub">Small ticks add up.</p><div class="grid">${pie()}<div class="card"><h2>Every day</h2><p>Study for 4 hours<br>Exercise<br>Stretches</p><h2>Every week</h2><p>English Language tuition, Tuesday 5:30pm<br>English Literature tuition, Wednesday 4:15pm<br><span class="muted">Until the end of June 2027</span></p></div></div>`},
+Study(){return `<h1>Study</h1><p class="sub">${fmt(sel,{weekday:'long',day:'numeric',month:'long'})}</p><div class="grid">${studyCard(2)}<div class="card"><h2>What I'm studying</h2><textarea id="plan" data-f="plan" placeholder="Subjects, topics, homework">${esc(day().plan)}</textarea></div></div>`},
+Journal(){return `<h1>Journal</h1><p class="sub">${fmt(sel,{weekday:'long',day:'numeric',month:'long'})}</p><div class="row"><button data-act="yd">Previous day</button><button data-act="tm">Next day</button></div><div class="card"><textarea id="note" data-f="note" aria-label="Journal entry" placeholder="How did today go?">${esc(day().note)}</textarea></div>`},
+Money(){const a=app().money||[],bal=a.reduce((t,x)=>t+Math.round(x.amt*100),50000)/100,gbp=n=>'£'+Math.abs(n).toFixed(2);
+const col=(k,title,btn)=>{const rows=a.map((x,i)=>({...x,i})).filter(x=>k==='in'?x.amt>0:x.amt<0);return `<div class="card"><h2>${title}</h2><div class="big">${gbp(rows.reduce((t,x)=>t+x.amt,0))}</div><form data-money="${k}" style="margin:8px 0 14px"><div class="row"><input id="ml-${k}" name="label" placeholder="What was it?" aria-label="${title}: what was it?" required></div><div class="row"><input id="ma-${k}" name="amt" type="number" inputmode="decimal" step="0.01" min="0.01" placeholder="Amount in £" aria-label="${title}: amount in pounds" required><button class="on" style="white-space:nowrap">${btn}</button></div></form>${rows.map(x=>`<div class="row"><span style="flex:1">${esc(x.label)} <span class="muted">${esc(x.d)}</span></span><b>${gbp(x.amt)}</b><button data-del="${x.i}">Remove</button></div>`).join('')||'<p class="muted">No entries yet.</p>'}</div>`};
+return `<h1>Money</h1><p class="sub">Starting balance £500.</p><div class="card" style="margin-bottom:14px"><h2>Balance left</h2><div class="big">${bal<0?'-':''}${gbp(bal)}</div></div><div class="grid">${col('in','Money in','Add')}${col('out','Money out','Take out')}</div>`}};
+const secEl=t=>document.querySelector(`section[data-sec="${t}"]`);
+const secTop=t=>secEl(t)?.getBoundingClientRect().top??null;
+function mark(t){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));const n=$('#nav'),b=n.querySelector('.on');if(b&&n.scrollWidth>n.clientWidth)n.scrollLeft=b.offsetLeft-n.clientWidth/2+b.offsetWidth/2}
+function goTo(t){tab=t;render();mark(t);scrollTo(0,0)}
+function render(){const f=document.activeElement?.id;
+$('#nav').innerHTML='<b>2027</b>'+TABS.map(t=>`<button data-tab="${t}" class="${t===tab?'on':''}">${t}</button>`).join('');
+const at=secTop(tab);
+$('#main').innerHTML=`<section data-sec="${tab}">${views[tab]()}</section>`+`<p class="muted">${status}</p>`;
+if(at!==null&&secTop(tab)!==null)scrollBy({top:secTop(tab)-at,behavior:'instant'});
+if(f)document.getElementById(f)?.focus({preventScroll:true})}
+function closePop(refocus){const p=$('#pop');if(!p)return;p.remove();if(refocus)$(`.cal [data-d="${sel}"]`)?.focus({preventScroll:true})}
+function openPop(s){closePop();const cell=$(`.cal [data-d="${s}"]`).getBoundingClientRect(),p=document.createElement('div');p.id='pop';p.className='card';p.setAttribute('role','dialog');p.setAttribute('aria-label',fmt(s,{day:'numeric',month:'long'}));
+p.innerHTML=`<button class="x" data-act="close" aria-label="Close">✕</button><h2>${fmt(s,{weekday:'long',day:'numeric',month:'long'})}</h2>${holiday(s)?`<p>${holiday(s)}: no tuition</p>`:''}${tuition(s)?`<p><b>${tuition(s)}</b></p>`:''}${ttOn(s)?`<p><span class="rv tim">Timetable</span>${ttOn(s).map((n,i)=>`<br>${free(s)?TIMES[i]+' ':''}${n}: ${TTD[date(s).getDay()][i]}`).join('')}</p>`:''}${revOn(s).map(r=>`<p><span class="rv ${r.cls}">${esc(revText(r))}</span></p>`).join('')}${eventsOn(s).map(([t,n])=>`<p class="muted">${t==='h'?'Hindu festival':'School event'}<br>${ev(t,n)}</p>`).join('')||'<p class="muted">No festivals or school events.</p>'}<button data-d="${s}" data-go>Open this day</button>`;
+popY=scrollY;document.body.append(p);
+const w=p.offsetWidth,h=p.offsetHeight,fit=(v,size,max)=>Math.max(8,Math.min(v,max-size-8)),x=fit(cell.left+cell.width/2-w/2,w,document.documentElement.clientWidth),y=fit(cell.top+cell.height/2-h/2,h,innerHeight);
+p.style.left=x+'px';p.style.top=y+'px';
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)p.animate([{transform:`translate(${cell.left-x}px,${cell.top-y}px) scale(${cell.width/w},${cell.height/h})`,opacity:.3},{transform:'none',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'});
+p.querySelector('.x').focus({preventScroll:true})}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop(true)});
+addEventListener('resize',()=>closePop());let popY=0;addEventListener('scroll',()=>{if(Math.abs(scrollY-popY)>8)closePop()},{passive:true});
+document.addEventListener('click',e=>{if(!e.target.closest('#pop,[data-pop]'))closePop();const b=e.target.closest('button');if(!b||b.closest('form'))return;const q=b.dataset,a=q.act;
+if(a==='close')return closePop(true);if(q.tab||a)closePop();
+if(q.tab)return goTo(q.tab);
+const sec=b.closest('section');if(sec)tab=sec.dataset.sec;
+if('pop'in q){sel=q.d;render();return openPop(q.d)}
+if(q.d){closePop();sel=q.d;render();if('go'in q)goTo('Today');return}
+if(q.mood)return set({mood:q.mood});
+if(q.deltest){const r=[...app().tests];r.splice(+q.deltest,1);put('app',{tests:r})}
+if(q.del){const m=[...app().money];m.splice(+q.del,1);put('app',{money:m})}
+if(a==='prev'||a==='next')sel=add(sel,a==='next'?7:-7);
+if(a==='yd'||a==='tm')sel=add(sel,a==='tm'?1:-1);
+if(a==='pm'||a==='nm'){const x=date(sel);sel=clamp(iso(new Date(x.getFullYear(),x.getMonth()+(a==='nm'?1:-1),1)))}
+if(a==='water'||a==='unwater')return set({water:Math.max(0,(day().water||0)+(a==='water'?250:-250))});
+if(a==='more')return set({todo:list('todo',Math.max(3,(day().todo||[]).length)+1)});
+if(a==='m30'||a==='m-30')addStudy(sel,+a.slice(1));
+if(a==='start'){if(!(length()>0))return;notice='';try{audio=audio||new AudioContext();audio.resume()}catch(e){}put('app',{timer:{date:sel,len:length()*60,used:0,start:Date.now()}})}
+if(a==='pause')put('app',{timer:{...timer(),used:used(timer()),start:null}});
+if(a==='resume')put('app',{timer:{...timer(),start:Date.now()}});
+if(a==='finish')notice=hm(save())+' added.';
+if(a==='sound')return chime();
+if(a==='cancel')put('app',{timer:null});
+render()});
+document.addEventListener('input',e=>{const t=e.target,q=t.dataset;
+if('len'in q){const card=t.closest('.card'),v=id=>Math.max(0,parseInt(card.querySelector(`[data-${id}]`).value)||0),len=Math.min(720,v('th')*60+v('tm'));put('app',{len});document.querySelectorAll('.clock').forEach(c=>c.textContent=clockText(len*60));document.querySelectorAll('[data-th],[data-tm]').forEach(i=>{if(i!==t)i.value='th'in i.dataset?Math.floor(len/60):len%60})}
+else if('text'in q){const a=list(q.k,3);a[+q.i].t=t.value;put(sel,{[q.k]:a})}
+else if(q.f&&t.type!=='time')put(sel,{[q.f]:t.value});
+else if(q.g){const g=[...(app().goals||[])];g[+q.g]=t.value;put('app',{goals:g})}});
+document.addEventListener('change',e=>{const t=e.target,q=t.dataset,sec=t.closest('section');if(sec)tab=sec.dataset.sec;
+if(q.topic)return put('app',{topics:{...app().topics,[q.topic]:t.checked}}),render();
+if(q.board)return put('app',{boards:{...app().boards,[q.board]:t.value}}),render();
+if(q.h)set({hab:{...day().hab,[q.h]:t.checked}});
+else if(q.k&&t.type==='checkbox'){const a=list(q.k,3);a[+q.i].d=t.checked;set({[q.k]:a})}
+else if(t.type==='time')set({[q.f]:t.value})});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,k=f.dataset.money;if('test'in f.dataset){const v=Object.fromEntries(new FormData(f));v.title=v.title.trim();v.note=v.note.trim();if(!v.subject||!v.title||!v.grade)return;v.got=v.got===''?'':+v.got;v.max=v.max===''?'':+v.max;f.reset();tab='Test results';put('app',{tests:[...(app().tests||[]),v]});return render()}const label=f.elements.label.value.trim(),amt=parseFloat(f.elements.amt.value);if(!k||!label||!(amt>0))return;f.reset();tab='Money';put('app',{money:[{label,amt:k==='in'?amt:-amt,d:fmt(iso(new Date()),{day:'numeric',month:'short'})},...(app().money||[])]});render()});
+setInterval(tick,500);setInterval(examTick,1000);
+render();
+(async()=>{try{const db=await window.claude?.use('db'),user=await window.claude?.use('user');if(!db||!user)return;const c=db.collection('data/users/'+await user.id());
+c.onSnapshot(s=>{s.docs.forEach(d=>{if(!dirty.has(d.id))data[d.id]={...d.data()}});if(!col&&!s.metadata?.fromCache){col=c;status='Saved to your account';dirty.forEach(push)}cache();if(!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName))render()},()=>{status='Saved on this device only';render()})}catch(e){}})();
+</script>
+
+
+
+</body></html>
